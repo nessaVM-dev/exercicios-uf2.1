@@ -1,0 +1,62 @@
+Table table_products [headercolor: #175e7a] {
+	id integer [ pk, increment, not null ]
+	name varchar(50) [ not null, unique ]
+	description varchar(255)
+	price double [ not null ]
+	status boolean [ not null ]
+	category integer [ not null ]
+	enabled boolean [ not null ]
+	created_at datetime [ not null ]
+	updated_at datetime [ not null ]
+}
+
+Table table_category [headercolor: #175e7a] {
+	id integer [ pk, increment, not null ]
+	designation varchar(50) [ not null ]
+	enabled boolean [ not null ]
+	created_at datetime [ not null ]
+	updated_at datetime [ not null ]
+}
+
+Table table_spot [headercolor: #175e7a] {
+	id integer [ pk, increment, not null ]
+	designation varchar(255) [ not null ]
+	num_seats integer [ not null ]
+	status varchar(255) [ not null ]
+	location varchar(255) [ not null ]
+}
+
+Table table_reservation [headercolor: #175e7a] {
+	id integer [ pk, increment, not null ]
+	name varchar(255) [ not null ]
+	phone_number varchar(255) [ not null ]
+	date date [ not null ]
+	time time [ not null ]
+	num_people integer [ not null ]
+	email varchar(255) [ not null ]
+	observation varchar(255) [ not null ]
+	terms_accepted boolean [ not null ]
+	enabled boolean [ not null ]
+	created_at datetime [ not null ]
+	updated_at datetime [ not null ]
+}
+
+Table table_bill [headercolor: #175e7a] {
+	id integer [ pk, increment, not null ]
+	id_reservation integer [ not null ]
+	id_spot integer [ not null ]
+	total_amount decimal [ not null ]
+	enabled boolean [ not null ]
+	created_at datetime [ not null ]
+	updated_at datetime [ not null ]
+}
+
+Table table_order [headercolor: #175e7a] {
+	id integer [ pk, increment, not null ]
+	id_product integer [ not null ]
+	id_bill integer [ not null ]
+	quantity integer [ not null ]
+	enabled boolean [ not null ]
+	created_at datetime [ not null ]
+	updated_at datetime [ not null ]
+}
